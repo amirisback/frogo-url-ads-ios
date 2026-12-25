@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>Frogo URL Ads iOS — Documentation</title>
+  <meta name="description" content="Complete usage documentation for FrogoUrlAds, a zero-tracking, security-hardened iOS Swift Package for interstitial URL ads, native affiliate cards, playable mini-games, and TikTok Embed Player.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-left">
+      <button type="button" class="icon-btn menu-btn" id="drawer-open" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>FrogoUrlAds iOS</span>
+        <span class="brand-tag">SPM &bull; iOS 15+</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+        <span class="when-light">
+          <span aria-hidden="true">&#9790;</span>
+          <span class="theme-label">Dark</span>
+          <span class="sr-only">Switch to dark theme</span>
+        </span>
+        <span class="when-dark">
+          <span aria-hidden="true">&#9728;</span>
+          <span class="theme-label">Light</span>
+          <span class="sr-only">Switch to light theme</span>
+        </span>
+      </button>
+      <a class="icon-btn" href="https://github.com/amirisback/frogo-url-ads-ios" target="_blank" rel="noopener noreferrer" aria-label="View repository on GitHub">
+        <span aria-hidden="true">&lt;/&gt;</span>
+        <span class="header-gh-label">GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog class="Drawer" id="nav-drawer" aria-label="Documentation navigation">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Mobile documentation sections">
+        <div class="Drawer-header">
+          <strong>Navigation</strong>
+          <button type="button" class="icon-btn" id="drawer-close" aria-label="Close navigation menu" autofocus>&#10005;</button>
+        </div>
+        <div>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">&#128269;</span>
+            <label class="sr-only" for="mobile-nav-search">Filter documentation sections</label>
+            <input id="mobile-nav-search" type="search" placeholder="Search docs..." data-nav-search autocomplete="off">
+          </div>
+          <p class="search-empty" role="status">No matching sections.</p>
+          <div class="toc-nav">
+            <div class="nav-group">
+              <p class="nav-group-title">Getting Started</p>
+              <ul class="nav-list">
+                <li><a href="#overview" data-keywords="intro summary features">Overview</a></li>
+                <li><a href="#installation" data-keywords="spm swift package manager xcode requirements">Installation</a></li>
+                <li><a href="#quick-start" data-keywords="initialize startup config dsl builder">Quick Start</a></li>
+                <li><a href="#integration" data-keywords="uikit swiftui async await listener delegate lifecycle">Integration Guides</a></li>
+              </ul>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Content &amp; Affiliate</p>
+              <ul class="nav-list">
+                <li><a href="#ad-items" data-keywords="urladitem adcontenttype shared text metadata">Ad Items &amp; Content Types</a></li>
+                <li><a href="#csv-parser" data-keywords="csv shopee tiktok affiliate parser rfc4180 komisi">Affiliate CSV Parser</a></li>
+                <li><a href="#platforms" data-keywords="shopee tokped tiktok play store youtube instagram x lynk variants mini game">Platforms &amp; 15 Variants</a></li>
+                <li><a href="#tiktok-embed" data-keywords="tiktok video embed player iframe">TikTok Embed Player</a></li>
+              </ul>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Engine &amp; Safety</p>
+              <ul class="nav-list">
+                <li><a href="#configuration" data-keywords="urladsconfig clamp timeout fallback cooldown rotation frequency cap">Configuration &amp; Engine</a></li>
+                <li><a href="#security" data-keywords="sanitizer wkwebview tls domain allowlist blocklist download">Security &amp; Live Tester</a></li>
+                <li><a href="#errors" data-keywords="urladerror error code troubleshooting">Error Codes</a></li>
+              </ul>
+            </div>
+            <div class="nav-group">
+              <p class="nav-group-title">Reference</p>
+              <ul class="nav-list">
+                <li><a href="#architecture" data-keywords="module map android ios playground">Module Map &amp; Playground</a></li>
+                <li><a href="#testing" data-keywords="xctest ci github actions pages deploy">Testing &amp; Deployment</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <div class="layout">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Documentation sidebar">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+        <label class="sr-only" for="desktop-nav-search">Filter documentation sections</label>
+        <input id="desktop-nav-search" type="search" placeholder="Search docs..." data-nav-search autocomplete="off">
+      </div>
+      <p class="search-empty" role="status">No matching sections.</p>
+      <nav class="toc-nav" aria-label="Documentation sections">
+        <div class="nav-group">
+          <p class="nav-group-title">Getting Started</p>
+          <ul class="nav-list">
+            <li><a href="#overview" data-keywords="intro summary features">Overview</a></li>
+            <li><a href="#installation" data-keywords="spm swift package manager xcode requirements">Installation</a></li>
+            <li><a href="#quick-start" data-keywords="initialize startup config dsl builder">Quick Start</a></li>
+            <li><a href="#integration" data-keywords="uikit swiftui async await listener delegate lifecycle">Integration Guides</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Content &amp; Affiliate</p>
+          <ul class="nav-list">
+            <li><a href="#ad-items" data-keywords="urladitem adcontenttype shared text metadata">Ad Items &amp; Content Types</a></li>
+            <li><a href="#csv-parser" data-keywords="csv shopee tiktok affiliate parser rfc4180 komisi">Affiliate CSV Parser</a></li>
+            <li><a href="#platforms" data-keywords="shopee tokped tiktok play store youtube instagram x lynk variants mini game">Platforms &amp; 15 Variants</a></li>
+            <li><a href="#tiktok-embed" data-keywords="tiktok video embed player iframe">TikTok Embed Player</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Engine &amp; Safety</p>
+          <ul class="nav-list">
+            <li><a href="#configuration" data-keywords="urladsconfig clamp timeout fallback cooldown rotation frequency cap">Configuration &amp; Engine</a></li>
+            <li><a href="#security" data-keywords="sanitizer wkwebview tls domain allowlist blocklist download">Security &amp; Live Tester</a></li>
+            <li><a href="#errors" data-keywords="urladerror error code troubleshooting">Error Codes</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-title">Reference</p>
+          <ul class="nav-list">
+            <li><a href="#architecture" data-keywords="module map android ios playground">Module Map &amp; Playground</a></li>
+            <li><a href="#testing" data-keywords="xctest ci github actions pages deploy">Testing &amp; Deployment</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main class="content" id="main-content">
+      <!-- 1. Overview -->
+      <section id="overview" tabindex="-1">
+        <span class="hero-eyebrow">Zero-Tracking &bull; Zero External Dependencies &bull; Apache 2.0</span>
+        <h1>Frogo URL Ads iOS (<code>FrogoUrlAds</code>)</h1>
+        <p class="hero-lead">
+          Security-hardened <strong>iOS Swift Package (SPM)</strong> rewrite of
+          <a href="https://github.com/amirisback/frogo-url-ads-android" target="_blank" rel="noopener noreferrer">frogo-url-ads-android</a>.
+          Display hardened <code>WKWebView</code> landing pages, dark-stage direct images,
+          <strong>15 native affiliate &amp; creator card variants</strong> (including 6 playable mini-games),
+          and <strong>TikTok videos</strong> inside TikTok&rsquo;s official Embed Player.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quick-start">Get Started &rarr;</a>
+          <a class="btn btn-secondary" href="#security">Try URL Sanitizer Tester</a>
+          <a class="btn btn-secondary" href="https://github.com/amirisback/frogo-url-ads-ios" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-value">iOS 15.0+</span>
+            <span class="stat-label">Swift 5.9+ / Xcode 15+</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">0</span>
+            <span class="stat-label">Third-party dependencies</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">12 Platforms</span>
+            <span class="stat-label">Strict dot-boundary detection</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">15 Variants</span>
+            <span class="stat-label">9 editorial + 6 mini-games</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">22 Tests</span>
+            <span class="stat-label">4 XCTest suites</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Installation -->
+      <section id="installation" tabindex="-1">
+        <h2>Installation &amp; Requirements</h2>
+        <p><code>FrogoUrlAds</code> ships as a standalone Swift Package linking only Apple system frameworks:</p>
+        <ul>
+          <li><strong>Minimum platform:</strong> iOS 15.0+ (<code>.iOS(.v15)</code>)</li>
+          <li><strong>Toolchain:</strong> Swift 5.9+ / Xcode 15.0+</li>
+          <li><strong>System frameworks:</strong> <code>Foundation</code>, <code>UIKit</code>, <code>WebKit</code>, <code>AVFoundation</code>, <code>ImageIO</code>, <code>SwiftUI</code></li>
+        </ul>
+
+        <h3>Add via Xcode</h3>
+        <ol>
+          <li>Open your iOS project in Xcode.</li>
+          <li>Navigate to <strong>File &rarr; Add Package Dependencies&hellip;</strong></li>
+          <li>Paste <code>https://github.com/amirisback/frogo-url-ads-ios.git</code></li>
+          <li>Select <strong>Up to Next Major Version</strong> starting at <code>1.0.0</code>, then add <code>FrogoUrlAds</code> to your app target.</li>
+        </ol>
+
+        <h3>Add via <code>Package.swift</code></h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Package.swift</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>dependencies: [
+    .package(url: "https://github.com/amirisback/frogo-url-ads-ios.git", from: "1.0.0")
+],
+targets: [
+    .target(
+        name: "YourApp",
+        dependencies: ["FrogoUrlAds"]
+    )
+]</code></pre>
+        </div>
+      </section>
+
+      <!-- 3. Quick Start -->
+      <section id="quick-start" tabindex="-1">
+        <h2>Quick Start</h2>
+        <p>
+          Initialize <code>UrlAdsSdk</code> once at app startup inside
+          <code>AppDelegate.application(_:didFinishLaunchingWithOptions:)</code> or your SwiftUI <code>App.init()</code>.
+          Both closure DSL and fluent builder styles are supported.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Swift &mdash; Initialization (DSL)</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>import FrogoUrlAds
+
+UrlAdsSdk.initialize { builder in
+    builder.adSources = [
+        UrlAdItem(
+            url: "https://promo.example.com/app-b",
+            id: "promo-app-b",
+            title: "Try App B",
+            ctaText: "Install Now",
+            clickUrl: "https://play.google.com/store/apps/details?id=com.example.appb",
+            durationSeconds: 3,
+            weight: 3
+        ),
+        UrlAdItem(
+            url: "https://cdn.example.com/creative.webp",
+            id: "banner-image",
+            title: "Partner Deal",
+            ctaText: "Learn More",
+            clickUrl: "https://promo.example.com/deal",
+            contentType: .image,
+            weight: 1
+        )
+    ]
+    builder.rotationStrategy = .weighted
+    builder.clickBehavior = .externalBrowser
+    builder.defaultCloseDelaySeconds = 3   // Clamped to 0...5s
+    builder.loadTimeoutMillis = 10_000     // Clamped to 3_000...30_000ms
+    builder.maxFallbackAttempts = 2        // Clamped to 0...5
+    builder.cooldownSeconds = 60
+    builder.maxImpressionsPerSession = 5
+    builder.allowHttp = false
+    builder.allowedDomains = ["example.com", "play.google.com"]
+    // Or allow all built-in affiliate/creator domains:
+    // builder.allowedDomains = AffiliatePlatform.allDomains
+    builder.blockedDomains = ["tracker.example.com"]
+    builder.enableDebugLogging = true
+}</code></pre>
+        </div>
+
+        <h3>Runtime Pool &amp; Telemetry API (<code>UrlAdsSdk</code>)</h3>
+        <div class="table-wrapper responsive-table" tabindex="0" role="region" aria-labelledby="runtime-api-caption">
+          <table>
+            <caption id="runtime-api-caption">UrlAdsSdk static members</caption>
+            <thead>
+              <tr>
+                <th scope="col">Member</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>initialize(config:)</code></th>
+                <td data-label="Description">Initializes the SDK with a pre-built <code>UrlAdsConfig</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>initialize(_:)</code></th>
+                <td data-label="Description">Swift closure DSL wrapper around <code>UrlAdsConfig.Builder</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>isInitialized</code></th>
+                <td data-label="Description">Returns <code>true</code> after the SDK has been initialized.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>updateSources(_:)</code></th>
+                <td data-label="Description">Atomically replaces the active ad pool (e.g. from Firebase Remote Config). Re-runs security sanitization.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>updateUrls(_:)</code></th>
+                <td data-label="Description">Convenience helper replacing the active pool with plain URL strings.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>resetSessionFrequencyCap()</code></th>
+                <td data-label="Description">Resets in-memory session impression count and cooldown timer.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>activeSourceCount</code></th>
+                <td data-label="Description">Number of valid sanitized ad sources currently available.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>sessionImpressionCount</code></th>
+                <td data-label="Description">Number of impressions displayed during the current app session.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>remainingCooldownMillis</code></th>
+                <td data-label="Description">Remaining cooldown time in milliseconds, or <code>0</code> when ready.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Integration Guides -->
+      <section id="integration" tabindex="-1">
+        <h2>Integration Guides</h2>
+        <p>
+          <code>UrlInterstitialAd</code> mirrors an AdMob-style interstitial lifecycle and retains
+          <strong>no</strong> host <code>UIViewController</code> reference to prevent memory leaks.
+          All callbacks are guaranteed to execute on the main thread.
+        </p>
+
+        <div class="flow-steps" aria-label="Interstitial lifecycle">
+          <div class="flow-step">
+            <span class="step-num">Step 1</span>
+            <strong><code>load()</code></strong>
+            <span>Validates pool &amp; cap, runs rotation + fallback + host/preflight check, prefetches affiliate media.</span>
+          </div>
+          <div class="flow-step">
+            <span class="step-num">Step 2</span>
+            <strong><code>isReady</code></strong>
+            <span>Returns <code>true</code> when a prepared ad is cached and controller is not destroyed.</span>
+          </div>
+          <div class="flow-step">
+            <span class="step-num">Step 3</span>
+            <strong><code>show(from:)</code></strong>
+            <span>Presents full-screen modal (or 600pt card on iPad), starts 0&ndash;5s Better Ads countdown.</span>
+          </div>
+          <div class="flow-step">
+            <span class="step-num">Step 4</span>
+            <strong><code>destroy()</code></strong>
+            <span>Cancels in-flight load &amp; media prefetch operations and clears prepared ad state.</span>
+          </div>
+        </div>
+
+        <div class="tabs" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Integration style examples">
+            <button type="button" class="tab-btn" role="tab" id="tab-uikit-closure" aria-selected="true" aria-controls="panel-uikit-closure" tabindex="0">UIKit (Closures)</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-uikit-delegate" aria-selected="false" aria-controls="panel-uikit-delegate" tabindex="-1">UIKit (Listener)</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-swiftui" aria-selected="false" aria-controls="panel-swiftui" tabindex="-1">SwiftUI</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-async" aria-selected="false" aria-controls="panel-async" tabindex="-1">async / await</button>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-uikit-closure" aria-labelledby="tab-uikit-closure">
+            <div class="code-block">
+              <div class="code-header">
+                <span>ResultViewController.swift</span>
+                <button type="button" class="copy-btn">Copy</button>
+              </div>
+              <pre><code>import UIKit
+import FrogoUrlAds
+
+final class ResultViewController: UIViewController {
+    private let interstitial = UrlInterstitialAd()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        interstitial.load(
+            onLoaded: { [weak self] item in
+                guard let self, self.interstitial.isReady else { return }
+                self.interstitial.show(
+                    from: self,
+                    onShowed: { ad in print("Showed: \(ad.id)") },
+                    onClicked: { ad, targetUrl in print("Clicked: \(ad.id) -> \(targetUrl)") },
+                    onDismissed: { _ in self.continueFlow() },
+                    onError: { _, error in
+                        print("Show failed: \(error.code.rawValue) - \(error.message)")
+                        self.continueFlow()
+                    }
+                )
+            },
+            onFailed: { [weak self] error in
+                print("Load failed: \(error.code.rawValue) - \(error.message)")
+                self?.continueFlow()
+            }
+        )
+    }
+
+    deinit {
+        interstitial.destroy()
+    }
+
+    private func continueFlow() {
+        // Proceed to next screen
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-uikit-delegate" aria-labelledby="tab-uikit-delegate" hidden>
+            <div class="code-block">
+              <div class="code-header">
+                <span>DelegateExample.swift</span>
+                <button type="button" class="copy-btn">Copy</button>
+              </div>
+              <pre><code>import UIKit
+import FrogoUrlAds
+
+final class MyAdListener: SimpleUrlInterstitialListener {
+    weak var host: UIViewController?
+    private let interstitial: UrlInterstitialAd
+
+    init(host: UIViewController, interstitial: UrlInterstitialAd) {
+        self.host = host
+        self.interstitial = interstitial
+    }
+
+    override func onAdLoaded(adItem: UrlAdItem) {
+        guard let host, interstitial.isReady else { return }
+        interstitial.show(from: host, callback: self)
+    }
+
+    override func onAdFailedToLoad(error: UrlAdError) {
+        print("Load error: \(error.errorDescription ?? error.message)")
+    }
+
+    override func onAdDismissed(adItem: UrlAdItem) {
+        print("Dismissed: \(adItem.id)")
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-swiftui" aria-labelledby="tab-swiftui" hidden>
+            <div class="code-block">
+              <div class="code-header">
+                <span>ResultView.swift</span>
+                <button type="button" class="copy-btn">Copy</button>
+              </div>
+              <pre><code>import SwiftUI
+import FrogoUrlAds
+
+struct ResultView: View {
+    @StateObject private var ad = UrlInterstitialAdController()
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Button("Continue") {
+                if ad.isReady {
+                    ad.show(
+                        onShowed: { item in print("Showed: \(item.id)") },
+                        onClicked: { item, url in print("Clicked: \(item.id) -> \(url)") },
+                        onDismissed: { _ in /* Navigate next */ },
+                        onError: { _, error in print(error.errorDescription ?? "") }
+                    )
+                }
+            }
+            .disabled(!ad.isReady)
+
+            if ad.isLoading {
+                ProgressView("Loading ad...")
+            }
+            if let error = ad.lastError {
+                Text(error.errorDescription ?? error.message)
+                    .font(.caption)
+            }
+        }
+        .onAppear { ad.load() }
+        .onDisappear { ad.destroy() }
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-async" aria-labelledby="tab-async" hidden>
+            <div class="code-block">
+              <div class="code-header">
+                <span>AsyncLoadExample.swift</span>
+                <button type="button" class="copy-btn">Copy</button>
+              </div>
+              <pre><code>let interstitial = UrlInterstitialAd()
+
+Task { @MainActor in
+    do {
+        let item = try await interstitial.load()
+        print("Loaded: \(item.id)")
+        if interstitial.isReady {
+            interstitial.show(
+                from: viewController,
+                onDismissed: { _ in continueFlow() }
+            )
+        }
+    } catch let error as UrlAdError {
+        print("Error [\(error.code.rawValue)]: \(error.message)")
+        continueFlow()
+    }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <strong>Concurrent <code>load()</code> calls</strong>
+          Calling <code>load()</code> while another load is already running joins the active operation.
+          Every pending callback receives the same result on the main thread.
+        </div>
+
+        <div class="callout warn">
+          <strong>Adaptive presentation &amp; Better Ads escape hatch</strong>
+          On iPhone, ads render edge-to-edge respecting safe-area insets and compact landscape geometry.
+          On iPad (<code>&gt;= 600&times;600</code>), ads present in a centered <code>600pt</code> rounded modal frame.
+          WebView loads include a 3-second loading escape hatch that unlocks the close button if content stalls,
+          and fatal render errors unlock close immediately.
+        </div>
+      </section>
+
+      <!-- 5. Ad Items & Content Types -->
+      <section id="ad-items" tabindex="-1">
+        <h2>Ad Items &amp; Content Types</h2>
+        <p>
+          Each ad source is represented by an immutable, <code>Sendable</code> <code>UrlAdItem</code>.
+          Missing <code>id</code> values automatically receive a deterministic FNV-1a 32-bit hex ID
+          (<code>ad_&lt;hex&gt;</code>) so rotation and fallback tracking stay consistent across launches.
+        </p>
+
+        <h3>Creating a <code>UrlAdItem</code></h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Swift &mdash; UrlAdItem &amp; AffiliateMetadata</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>let item = UrlAdItem(
+    url: "https://s.shopee.co.id/2BHPtm46t8",
+    id: "shopee-hijab-01",
+    title: "Hijab Instan Two Tone",
+    ctaText: "Beli di Shopee",
+    clickUrl: "https://s.shopee.co.id/2BHPtm46t8",
+    durationSeconds: 3,            // Clamped to 0...5s
+    weight: 2,                     // Clamped to >= 1
+    contentType: .affiliateCard,
+    clickBehavior: .externalBrowser,
+    affiliate: AffiliateMetadata(
+        platform: .shopee,
+        productId: "50471598414",
+        price: "21,8RB",
+        soldCount: "4RB+",
+        shopName: "Lia_rismawanti",
+        imageUrl: "https://img.susercontent.com/file/example.webp",
+        videoUrl: nil,
+        productPageUrl: "https://shopee.co.id/product/39832328/50471598414",
+        galleryUrls: []
+    )
+)</code></pre>
+        </div>
+
+        <h3>Parsing Share-Sheet Text</h3>
+        <p>
+          Paste text copied from Tokopedia, TikTok Shop, or Shopee&rsquo;s share button straight into
+          <code>UrlAdItem.fromSharedText(_:)</code>. The first HTTP(S) URL becomes <code>url</code>
+          (trailing punctuation trimmed) and the remaining text becomes <code>title</code>.
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Swift &mdash; fromSharedText</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>if let shared = UrlAdItem.fromSharedText(
+    "[PAYDAY SALE] Kaos Polos Hitam https://vt.tokopedia.com/t/ZSxxxx/"
+) {
+    // shared.url   == "https://vt.tokopedia.com/t/ZSxxxx/"
+    // shared.title == "[PAYDAY SALE] Kaos Polos Hitam"
+    UrlAdsSdk.updateSources([shared])
+}</code></pre>
+        </div>
+
+        <h3><code>AdContentType</code> Options</h3>
+        <div class="table-wrapper responsive-table" tabindex="0" role="region" aria-labelledby="content-type-caption">
+          <table>
+            <caption id="content-type-caption">Available AdContentType cases</caption>
+            <thead>
+              <tr>
+                <th scope="col">Case</th>
+                <th scope="col">Raw Value</th>
+                <th scope="col">Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.auto</code></th>
+                <td data-label="Raw Value"><code>AUTO</code></td>
+                <td data-label="Behavior">Default. Uses <code>.affiliateCard</code> when affiliate metadata or a supported platform URL is detected; otherwise picks <code>.image</code> for image URLs/Content-Types or <code>.webPage</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.webPage</code></th>
+                <td data-label="Raw Value"><code>WEB_PAGE</code></td>
+                <td data-label="Behavior">Renders directly in the hardened <code>WKWebView</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.image</code></th>
+                <td data-label="Raw Value"><code>IMAGE</code></td>
+                <td data-label="Behavior">Wraps a direct image URL in a dark-backdrop aspect-fit HTML stage (<code>#0B0D12</code>) with JavaScript disabled.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.affiliateCard</code></th>
+                <td data-label="Raw Value"><code>AFFILIATE_CARD</code></td>
+                <td data-label="Behavior">Renders a native UIKit promo surface (or TikTok Embed Player when a full TikTok video URL is provided). Skips HTTP preflight probing and checks DNS/host resolution instead.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.video</code></th>
+                <td data-label="Raw Value"><code>VIDEO</code></td>
+                <td data-label="Behavior">Reserved for future native video support; rendered via <code>WKWebView</code> fallback in v1.0.0.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. CSV Parser -->
+      <section id="csv-parser" tabindex="-1">
+        <h2>Affiliate CSV Parser</h2>
+        <p>
+          <code>AffiliateCsvParser</code> is a zero-dependency RFC-4180 CSV parser that converts
+          Shopee Affiliate and TikTok Shop Affiliate exports into <code>[UrlAdItem]</code> entries
+          preconfigured with <code>contentType: .affiliateCard</code> and <code>clickBehavior: .externalBrowser</code>.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Swift &mdash; Parse String or Data</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>// From UTF-8 Data (e.g. bundled resource or downloaded file)
+if let url = Bundle.main.url(forResource: "shopee_affiliate_sample", withExtension: "csv"),
+   let data = try? Data(contentsOf: url) {
+    let items = AffiliateCsvParser.parse(data: data, defaultPlatform: .shopee)
+    UrlAdsSdk.updateSources(items)
+}
+
+// Or from raw CSV String
+let items = AffiliateCsvParser.parse(csvString, defaultPlatform: .tiktok)</code></pre>
+        </div>
+
+        <div class="callout info">
+          <strong>Privacy-safe column filtering</strong>
+          Commission columns (<code>Komisi</code>, <code>Komisi hingga</code>, <code>Commission</code>)
+          are intentionally ignored so private publisher earnings are never stored in ad metadata or logs.
+          UTF-8 BOM (<code>\u{FEFF}</code>), quoted commas, and non-breaking spaces (<code>\u{00A0}</code>) are handled cleanly.
+        </div>
+
+        <h3>Recognized CSV Headers (case-insensitive)</h3>
+        <div class="table-wrapper responsive-table" tabindex="0" role="region" aria-labelledby="csv-headers-caption">
+          <table>
+            <caption id="csv-headers-caption">AffiliateCsvParser column aliases</caption>
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Accepted Header Names</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Affiliate Link (priority)</th>
+                <td data-label="Accepted Header Names"><code>link komisi ekstra</code>, <code>extra commission link</code>, <code>affiliate link</code>, <code>link affiliate</code>, <code>short link</code>, <code>shortlink</code>, <code>tracking link</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Product Link (fallback)</th>
+                <td data-label="Accepted Header Names"><code>link produk</code>, <code>product link</code>, <code>url</code>, <code>link</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Product ID</th>
+                <td data-label="Accepted Header Names"><code>id produk</code>, <code>product id</code>, <code>item id</code>, <code>id</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Title</th>
+                <td data-label="Accepted Header Names"><code>nama produk</code>, <code>product name</code>, <code>title</code>, <code>nama</code>, <code>name</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Price</th>
+                <td data-label="Accepted Header Names"><code>harga</code>, <code>price</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Sold Count</th>
+                <td data-label="Accepted Header Names"><code>penjualan</code>, <code>sold</code>, <code>sales</code>, <code>terjual</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Shop / Store</th>
+                <td data-label="Accepted Header Names"><code>nama toko</code>, <code>shop name</code>, <code>store name</code>, <code>store</code>, <code>shop</code>, <code>toko</code>, <code>seller</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Image / Avatar</th>
+                <td data-label="Accepted Header Names"><code>image url</code>, <code>gambar</code>, <code>foto</code>, <code>thumbnail</code>, <code>image</code>, <code>cover</code>, <code>avatar</code>, <code>avatar url</code>, <code>foto profil</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Gallery (<code>|</code> or <code>;</code> split)</th>
+                <td data-label="Accepted Header Names"><code>gallery urls</code>, <code>gallery</code>, <code>post images</code>, <code>posts</code>, <code>media urls</code>, <code>foto post</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Video URL</th>
+                <td data-label="Accepted Header Names"><code>video url</code>, <code>video</code>, <code>url video</code>, <code>link video</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Platform override</th>
+                <td data-label="Accepted Header Names"><code>platform</code>, <code>marketplace</code> (uses word-boundary <code>\big\b</code> so &ldquo;Digital&rdquo; and &ldquo;Big&rdquo; never misclassify as Instagram)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Note: A <code>vt.tokopedia.com</code> link placed inside an affiliate-link column is automatically promoted
+          from <code>.tiktokProduct</code> to <code>.tiktok</code>.
+        </p>
+      </section>
+
+      <!-- 7. Platforms & 15 Native Variants -->
+      <section id="platforms" tabindex="-1">
+        <h2>Supported Platforms &amp; 15 Native Card Variants</h2>
+        <p>
+          <code>AffiliatePlatform.detect(_:)</code> inspects URLs with strict dot-boundary host matching.
+          Use <code>AffiliatePlatform.allDomains</code> to allowlist every built-in marketplace, app store,
+          and creator domain in a single line.
+        </p>
+
+        <div class="table-wrapper responsive-table" tabindex="0" role="region" aria-labelledby="platforms-caption">
+          <table>
+            <caption id="platforms-caption">All 12 AffiliatePlatform cases</caption>
+            <thead>
+              <tr>
+                <th scope="col">Platform Case</th>
+                <th scope="col">Badge</th>
+                <th scope="col">Default CTA</th>
+                <th scope="col">Default Domains</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:var(--sw-shopee)"></span> <code>.shopee</code></th>
+                <td data-label="Badge">SHOPEE AFFILIATE</td>
+                <td data-label="Default CTA">Beli di Shopee</td>
+                <td data-label="Default Domains"><code>s.shopee.co.id</code>, <code>shopee.co.id</code>, <code>shp.ee</code>, <code>shopee.com</code>, <code>img.susercontent.com</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:var(--sw-tiktok)"></span> <code>.tiktok</code></th>
+                <td data-label="Badge">TIKTOK AFFILIATE</td>
+                <td data-label="Default CTA">Beli di TikTok Shop</td>
+                <td data-label="Default Domains"><code>vt.tiktok.com</code>, <code>vm.tiktok.com</code>, <code>tiktok.com</code>, <code>shop.tiktok.com</code>, <code>shop-id.tokopedia.com</code>, <code>vt.tokopedia.com</code>, <code>tokopedia.com</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:var(--sw-tiktok)"></span> <code>.tiktokProduct</code></th>
+                <td data-label="Badge">TIKTOK SHOP</td>
+                <td data-label="Default CTA">Lihat di TikTok Shop</td>
+                <td data-label="Default Domains"><code>tiktok.com</code>, <code>shop-id.tokopedia.com</code>, <code>vt.tokopedia.com</code>, <code>ibyteimg.com</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:var(--sw-tokopedia)"></span> <code>.tokopedia</code></th>
+                <td data-label="Badge">TOKOPEDIA</td>
+                <td data-label="Default CTA">Beli di Tokopedia</td>
+                <td data-label="Default Domains"><code>tokopedia.com</code>, <code>tokopedia.link</code>, <code>images.tokopedia.net</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:var(--sw-tokopedia)"></span> <code>.tokopediaStore</code></th>
+                <td data-label="Badge">TOKO TOKOPEDIA</td>
+                <td data-label="Default CTA">Kunjungi Toko</td>
+                <td data-label="Default Domains"><code>tokopedia.com</code>, <code>tokopedia.link</code>, <code>images.tokopedia.net</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:var(--sw-playstore)"></span> <code>.playStore</code></th>
+                <td data-label="Badge">GOOGLE PLAY</td>
+                <td data-label="Default CTA">Install di Play Store</td>
+                <td data-label="Default Domains"><code>play.google.com</code>, <code>play-lh.googleusercontent.com</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:var(--sw-youtube)"></span> <code>.youtube</code></th>
+                <td data-label="Badge">YOUTUBE</td>
+                <td data-label="Default CTA">Tonton di YouTube</td>
+                <td data-label="Default Domains"><code>youtube.com</code>, <code>youtu.be</code>, <code>m.youtube.com</code>, <code>i.ytimg.com</code>, <code>yt3.googleusercontent.com</code>, <code>yt3.ggpht.com</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:var(--sw-tiktok)"></span> <code>.tiktokAccount</code></th>
+                <td data-label="Badge">TIKTOK</td>
+                <td data-label="Default CTA">Ikuti di TikTok</td>
+                <td data-label="Default Domains"><code>tiktok.com</code>, <code>www.tiktok.com</code>, <code>m.tiktok.com</code>, <code>tiktokcdn.com</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:var(--sw-instagram)"></span> <code>.instagram</code></th>
+                <td data-label="Badge">INSTAGRAM</td>
+                <td data-label="Default CTA">Ikuti di Instagram</td>
+                <td data-label="Default Domains"><code>instagram.com</code>, <code>instagr.am</code>, <code>cdninstagram.com</code>, <code>fbcdn.net</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:var(--sw-x)"></span> <code>.x</code></th>
+                <td data-label="Badge">X</td>
+                <td data-label="Default CTA">Ikuti di X</td>
+                <td data-label="Default Domains"><code>x.com</code>, <code>twitter.com</code>, <code>t.co</code>, <code>pbs.twimg.com</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:var(--sw-lynkid)"></span> <code>.lynkId</code></th>
+                <td data-label="Badge">LYNK.ID</td>
+                <td data-label="Default CTA">Buka di Lynk.id</td>
+                <td data-label="Default Domains"><code>lynk.id</code>, <code>cdn.lynk.id</code>, <code>assets.lynk.id</code>, <code>cdn.lynkid.my.id</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="swatch" style="background:#64748b"></span> <code>.other</code></th>
+                <td data-label="Badge">PRODUK PILIHAN</td>
+                <td data-label="Default CTA">Lihat Produk</td>
+                <td data-label="Default Domains">Developer-configured <code>allowedDomains</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>15 Native UI Variants (Non-Repeating Randomizer)</h3>
+        <p>
+          Each family rotates through <strong>3 curated editorial layouts</strong> and
+          <strong>2 interactive playable mini-games</strong>. <code>AffiliateVariantRandomizer</code>
+          guarantees the same variant never renders twice in a row.
+        </p>
+
+        <div class="card-grid">
+          <div class="info-card">
+            <h4><span class="swatch" style="background:var(--sw-shopee)"></span> Marketplace Family (5)</h4>
+            <ul>
+              <li><code>fullbleedScrim</code> <span class="badge editorial">Editorial</span></li>
+              <li><code>floatingGlassCard</code> <span class="badge editorial">Editorial</span></li>
+              <li><code>splitDockCompact</code> <span class="badge editorial">Editorial</span></li>
+              <li><code>playableScratchReveal</code> <span class="badge playable">Mini-game</span></li>
+              <li><code>playableGiftPicker</code> <span class="badge playable">Mini-game</span></li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4><span class="swatch" style="background:var(--sw-playstore)"></span> Play Store Family (5)</h4>
+            <ul>
+              <li><code>ambientCenterIcon</code> <span class="badge editorial">Editorial</span></li>
+              <li><code>playStoreListing</code> <span class="badge editorial">Editorial</span></li>
+              <li><code>emeraldAccentCard</code> <span class="badge editorial">Editorial</span></li>
+              <li><code>playableTapRhythm</code> <span class="badge playable">Mini-game</span></li>
+              <li><code>playableTrySlider</code> <span class="badge playable">Mini-game</span></li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4><span class="swatch" style="background:var(--sw-instagram)"></span> Social &amp; Creator Family (5)</h4>
+            <ul>
+              <li><code>spotlightCreatorHero</code> <span class="badge editorial">Editorial</span></li>
+              <li><code>floatingCreatorCard</code> <span class="badge editorial">Editorial</span></li>
+              <li><code>creatorShowcaseSheet</code> <span class="badge editorial">Editorial</span></li>
+              <li><code>playableLikeBurst</code> <span class="badge playable">Mini-game</span></li>
+              <li><code>playableQuizPoll</code> <span class="badge playable">Mini-game</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. TikTok Embed Player -->
+      <section id="tiktok-embed" tabindex="-1">
+        <h2>TikTok Embed Player</h2>
+        <p>
+          When an ad provides a full TikTok video URL (<code>https://www.tiktok.com/@user/video/{8&ndash;24 digits}</code>)
+          &mdash; either in <code>url</code>, <code>affiliate.productPageUrl</code>, or <code>affiliate.videoUrl</code> &mdash;
+          <code>TikTokEmbedPlayer</code> renders the video using TikTok&rsquo;s official Embed Player iframe:
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Embed URL Format</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>https://www.tiktok.com/player/v1/{videoId}?autoplay=1&amp;loop=1&amp;force_muted=1&amp;volume_control=0&amp;fullscreen_button=0&amp;rel=0&amp;native_context_menu=0</code></pre>
+        </div>
+        <ul>
+          <li><strong>No scraping:</strong> Never fetches the TikTok video HTML page or raw MP4 file.</li>
+          <li><strong>Direct video preserved:</strong> If <code>affiliate.videoUrl</code> points to a direct <code>.mp4</code>/<code>.webm</code>/<code>.m3u8</code> file, it decides on its own and is never replaced by the TikTok player.</li>
+          <li><strong>Domain policy enforced:</strong> If <code>allowedDomains</code> excludes <code>tiktok.com</code>, the embed player is skipped.</li>
+          <li><strong>Short links:</strong> Short URLs like <code>vt.tiktok.com/...</code> do not contain a video ID, so they render as standard native affiliate cards.</li>
+          <li><strong>Error resilience:</strong> Listens for <code>x-tiktok-player</code> <code>postMessage</code> events and hides the iframe on non-autoplay errors (ignoring autoplay block code <code>3002</code>).</li>
+        </ul>
+      </section>
+
+      <!-- 9. Configuration & Engine -->
+      <section id="configuration" tabindex="-1">
+        <h2>Configuration, Rotation &amp; Frequency Capping</h2>
+        <p>
+          <code>UrlAdsConfig.Builder</code> produces an immutable <code>UrlAdsConfig</code> and enforces
+          Better Ads compliance bounds automatically on <code>build()</code>.
+        </p>
+
+        <div class="table-wrapper responsive-table" tabindex="0" role="region" aria-labelledby="config-caption">
+          <table>
+            <caption id="config-caption">UrlAdsConfig.Builder properties and clamping bounds</caption>
+            <thead>
+              <tr>
+                <th scope="col">Property</th>
+                <th scope="col">Default</th>
+                <th scope="col">Constraint / Normalization</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>adSources</code></th>
+                <td data-label="Default"><code>[]</code></td>
+                <td data-label="Constraint">Merged with <code>urls</code>; each item weight clamped to <code>&gt;= 1</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>urls</code></th>
+                <td data-label="Default"><code>[]</code></td>
+                <td data-label="Constraint">Converted via <code>UrlAdItem.fromUrl</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>rotationStrategy</code></th>
+                <td data-label="Default"><code>.sequential</code></td>
+                <td data-label="Constraint"><code>.sequential</code>, <code>.random</code> (no consecutive repeat), or <code>.weighted</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>defaultCloseDelaySeconds</code></th>
+                <td data-label="Default"><code>3</code></td>
+                <td data-label="Constraint">Strictly clamped to <code>0...5</code> seconds. Per-item <code>durationSeconds</code> also clamped.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>loadTimeoutMillis</code></th>
+                <td data-label="Default"><code>10_000</code></td>
+                <td data-label="Constraint">Strictly clamped to <code>3_000...30_000</code> ms.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>maxFallbackAttempts</code></th>
+                <td data-label="Default"><code>2</code></td>
+                <td data-label="Constraint">Strictly clamped to <code>0...5</code> retries (total attempts = <code>1 + maxFallbackAttempts</code>).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>cooldownSeconds</code></th>
+                <td data-label="Default"><code>0</code></td>
+                <td data-label="Constraint">Clamped to <code>&gt;= 0</code>. Measured after dismissal via monotonic clock.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>maxImpressionsPerSession</code></th>
+                <td data-label="Default"><code>nil</code></td>
+                <td data-label="Constraint">Values <code>&lt;= 0</code> normalize to <code>nil</code> (unlimited).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>allowHttp</code></th>
+                <td data-label="Default"><code>false</code></td>
+                <td data-label="Constraint">HTTPS-only by default. Enable only for controlled staging environments.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>clickBehavior</code></th>
+                <td data-label="Default"><code>.externalBrowser</code></td>
+                <td data-label="Constraint"><code>.externalBrowser</code>, <code>.inAppWebView</code>, or <code>.callbackOnly</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>allowedDomains</code></th>
+                <td data-label="Default"><code>[]</code></td>
+                <td data-label="Constraint">Lowercased; leading <code>*.</code>, <code>.</code>, and trailing <code>.</code> stripped. Empty allows any HTTPS host not blocked.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>blockedDomains</code></th>
+                <td data-label="Default"><code>[]</code></td>
+                <td data-label="Constraint">Same normalization. Always evaluated <em>before</em> <code>allowedDomains</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>enableDebugLogging</code></th>
+                <td data-label="Default"><code>false</code></td>
+                <td data-label="Constraint">Logs always redact URL query parameters and fragments.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>How <code>FallbackLoadCoordinator</code> Handles Candidates</h3>
+        <ul>
+          <li><strong>Affiliate cards</strong> (<code>.affiliateCard</code> or <code>.auto</code> with metadata/recognized platform) skip HTTP probing and verify host reachability via <code>HostResolver</code>.</li>
+          <li><strong>Web &amp; image ads</strong> run a lightweight <code>HEAD</code> preflight probe (falling back once to <code>GET Range: bytes=0-0</code> on HTTP 403/405/501) using an ephemeral cookie-less <code>URLSession</code>.</li>
+          <li>On failure, the coordinator excludes already-tried IDs and retries up to <code>maxFallbackAttempts</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 10. Security & Live Tester -->
+      <section id="security" tabindex="-1">
+        <h2>Security Guarantees &amp; Live URL Tester</h2>
+
+        <div class="callout security">
+          <strong>Zero-trust enforcement at every boundary</strong>
+          Every URL is validated through <code>UrlSanitizer</code> at source ingestion, on every HTTP preflight redirect (&le; 5 hops),
+          every <code>WKWebView</code> redirect (&le; 5 hops), OpenGraph fetches (&le; 3 hops), image downloads (&le; 3 hops),
+          and external browser launches.
+        </div>
+
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>URL &amp; Domain Policy</h4>
+            <ul>
+              <li>HTTPS-only default (<code>allowHttp = false</code>)</li>
+              <li>Max length <code>2048</code> chars; rejects control chars, spaces, <code>//</code>, and <code>user@host</code></li>
+              <li>Strict dot-boundary matching: blocks <code>evil-example.com</code> &amp; <code>notexample.com</code></li>
+              <li>Redacts query strings &amp; fragments in logs</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>Hardened <code>WKWebView</code></h4>
+            <ul>
+              <li><code>WKWebsiteDataStore.nonPersistent()</code> (no cookies persisted)</li>
+              <li>Zero <code>WKScriptMessageHandler</code> JS bridges</li>
+              <li><code>javaScriptCanOpenWindowsAutomatically = false</code></li>
+              <li>Popups, <code>alert</code>, <code>confirm</code>, <code>prompt</code> blocked</li>
+              <li>JS disabled for static <code>.image</code> stage</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>Network, TLS &amp; Downloads</h4>
+            <ul>
+              <li>Strict TLS: cancels invalid server trust challenges in all builds</li>
+              <li>Blocks drive-by App Store / Play Store redirects without user gesture</li>
+              <li>Blocks <code>.apk</code>, <code>.xapk</code>, <code>.apks</code>, <code>.aab</code>, <code>.dex</code>, <code>.jar</code>, <code>.zip</code>, <code>.exe</code>, <code>.msi</code>, <code>.dmg</code>, <code>.sh</code>, <code>.bat</code>, <code>.ipa</code>, <code>.mobileconfig</code></li>
+              <li>Blocks <code>application/vnd.android.package-archive</code> &amp; <code>application/x-apple-aspen-config</code></li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>Media &amp; OpenGraph Bounds</h4>
+            <ul>
+              <li>Never fetches YouTube, Tokopedia, or TikTok pages for OpenGraph</li>
+              <li>Stops reading at <code>&lt;/head&gt;</code> (max 2 MB; +96 KB on Play Store for up to 6 screenshots)</li>
+              <li><code>SafeImageLoader</code>: max 2 MB, downsampled to 1024px, cache 6 MB / 16 entries</li>
+              <li>OpenGraph LRU cache: max 64 entries, keyed by active security policy</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Sandbox -->
+        <div class="sandbox" id="sanitizer-sandbox">
+          <h3 class="sandbox-title">Interactive URL Sanitizer &amp; Platform Detector</h3>
+          <p class="sandbox-sub">
+            Client-side simulation mirroring the exact validation rules in <code>UrlSanitizer.swift</code>
+            and <code>AffiliatePlatform.swift</code>.
+          </p>
+
+          <div class="chip-row" aria-label="Sample URL presets">
+            <button type="button" class="preset-chip" data-preset-url="https://s.shopee.co.id/2BHPtm46t8">Shopee Affiliate</button>
+            <button type="button" class="preset-chip" data-preset-url="https://www.tiktok.com/@scout2015/video/6718335390845095173">TikTok Video Embed</button>
+            <button type="button" class="preset-chip" data-preset-url="https://vt.tokopedia.com/t/ZSabc12/">vt.tokopedia</button>
+            <button type="button" class="preset-chip" data-preset-url="https://play.google.com/store/apps/details?id=com.example.app">Play Store</button>
+            <button type="button" class="preset-chip" data-preset-url="https://cdn.example.com/banner.webp">Direct Image</button>
+            <button type="button" class="preset-chip" data-preset-url="https://evil-shopee.co.id/phish">Spoof Domain</button>
+            <button type="button" class="preset-chip" data-preset-url="https://trusted.com@evil.com/login">Userinfo Bypass</button>
+            <button type="button" class="preset-chip" data-preset-url="https://evil.com/payload.ipa">Blocked .ipa</button>
+            <button type="button" class="preset-chip" data-preset-url="javascript:alert(1)">javascript: XSS</button>
+            <button type="button" class="preset-chip" data-preset-url="http://staging.example.com/ad">HTTP URL</button>
+          </div>
+
+          <div class="sandbox-grid">
+            <div class="field full">
+              <label for="sb-url">Candidate URL</label>
+              <input id="sb-url" type="text" value="https://www.tiktok.com/@scout2015/video/6718335390845095173" spellcheck="false" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="sb-allowed">allowedDomains (comma or space separated)</label>
+              <input id="sb-allowed" type="text" placeholder="Empty = allow any HTTPS host" spellcheck="false" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="sb-blocked">blockedDomains (comma or space separated)</label>
+              <input id="sb-blocked" type="text" value="tracker.example.com" spellcheck="false" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="sandbox-controls">
+            <label class="checkbox-row">
+              <input id="sb-allow-http" type="checkbox">
+              <span><code>allowHttp = true</code></span>
+            </label>
+            <button type="button" class="preset-chip" id="sb-use-all">Fill <code>AffiliatePlatform.allDomains</code></button>
+          </div>
+
+          <div class="sandbox-output" id="sb-output" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 11. Error Codes -->
+      <section id="errors" tabindex="-1">
+        <h2>Error Codes (<code>UrlAdErrorCode</code>)</h2>
+        <p>
+          Non-fatal errors are returned via callbacks as <code>UrlAdError</code> containing
+          <code>code</code>, <code>message</code>, optional <code>underlyingError</code>, and
+          <code>errorDescription</code> (formatted as <code>[CODE] message</code>).
+        </p>
+
+        <div class="table-wrapper responsive-table" tabindex="0" role="region" aria-labelledby="errors-caption">
+          <table>
+            <caption id="errors-caption">All 10 UrlAdErrorCode values</caption>
+            <thead>
+              <tr>
+                <th scope="col">Code</th>
+                <th scope="col">Phase</th>
+                <th scope="col">Cause &amp; Recommended Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>NOT_INITIALIZED</code></th>
+                <td data-label="Phase">Load / Show</td>
+                <td data-label="Cause">Called before <code>UrlAdsSdk.initialize</code>. Call initialize once at startup.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>EMPTY_OR_INVALID_SOURCES</code></th>
+                <td data-label="Phase">Load</td>
+                <td data-label="Cause">No ad URLs survived <code>UrlSanitizer</code> validation. Check <code>allowHttp</code> and <code>allowedDomains</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>NETWORK_UNAVAILABLE</code></th>
+                <td data-label="Phase">Load</td>
+                <td data-label="Cause">Device offline or host DNS resolution failed. Proceed seamlessly without blocking user flow.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>LOAD_TIMEOUT</code></th>
+                <td data-label="Phase">Load / Show</td>
+                <td data-label="Cause">Preflight probe or <code>WKWebView</code> exceeded <code>loadTimeoutMillis</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>WEB_RENDER_ERROR</code></th>
+                <td data-label="Phase">Load / Show</td>
+                <td data-label="Cause">HTTP &ge; 400, TLS failure, blocked redirect/download, or WebKit content process crash.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>ALL_FALLBACKS_FAILED</code></th>
+                <td data-label="Phase">Load</td>
+                <td data-label="Cause">All attempted candidates up to <code>1 + maxFallbackAttempts</code> failed.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>FREQUENCY_CAPPED</code></th>
+                <td data-label="Phase">Load / Show</td>
+                <td data-label="Cause">Cooldown timer is active or <code>maxImpressionsPerSession</code> has been reached.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>AD_NOT_READY</code></th>
+                <td data-label="Phase">Show</td>
+                <td data-label="Cause"><code>show()</code> called before load finished or after <code>destroy()</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>INVALID_ACTIVITY_STATE</code></th>
+                <td data-label="Phase">Show</td>
+                <td data-label="Cause">Host <code>UIViewController</code> is detached, dismissing, already presenting, or unavailable in SwiftUI.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>ALREADY_SHOWING</code></th>
+                <td data-label="Phase">Show</td>
+                <td data-label="Cause">Another interstitial is already on screen (orphaned display locks auto-sweep after TTL).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 12. Architecture & Playground -->
+      <section id="architecture" tabindex="-1">
+        <h2>Module Map &amp; Playground</h2>
+        <div class="table-wrapper responsive-table" tabindex="0" role="region" aria-labelledby="module-map-caption">
+          <table>
+            <caption id="module-map-caption">Android to iOS source layout</caption>
+            <thead>
+              <tr>
+                <th scope="col">Android (<code>com.frogobox.urlads</code>)</th>
+                <th scope="col">iOS Path (<code>FrogoUrlAds</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>UrlAdsSdk</code>, <code>UrlInterstitialAd</code>, <code>AffiliateCsvParser</code></th>
+                <td data-label="iOS Path"><code>Sources/FrogoUrlAds/API/</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>UrlAdsConfig</code>, <code>UrlAdItem</code>, <code>AffiliatePlatform</code>, <code>AffiliateMetadata</code>, <code>UrlAdError</code></th>
+                <td data-label="iOS Path"><code>Sources/FrogoUrlAds/Model/</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>UrlSanitizer</code>, <code>ExternalUrlLauncher</code>, <code>WebViewSecurityConfig</code>, <code>UrlAdsLogger</code></th>
+                <td data-label="iOS Path"><code>Sources/FrogoUrlAds/Internal/Security/</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>AdRotationEngine</code>, <code>FallbackLoadCoordinator</code>, <code>FrequencyCapManager</code>, <code>HttpPreflightProber</code>, <code>OpenGraphMetadataFetcher</code>, <code>HostResolver</code>, <code>UrlAdsClock</code></th>
+                <td data-label="iOS Path"><code>Sources/FrogoUrlAds/Internal/Engine/</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>InterstitialSessionRegistry</code>, <code>MainThreadDispatcher</code>, <code>UrlAdsRuntime</code>, <code>ViewControllerStateGuard</code></th>
+                <td data-label="iOS Path"><code>Sources/FrogoUrlAds/Internal/Lifecycle/</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>UrlInterstitialActivity</code>, <code>HardenedWebViewController</code>, <code>CountdownCloseView</code>, <code>AffiliateCardView</code>, renderers, <code>TikTokEmbedPlayer</code>, <code>SafeImageLoader</code>, <code>ImageHtmlWrapper</code></th>
+                <td data-label="iOS Path"><code>Sources/FrogoUrlAds/Internal/UI/</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Compose helper</th>
+                <td data-label="iOS Path"><code>Sources/FrogoUrlAds/SwiftUI/UrlInterstitialAdController.swift</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Sample QA app &amp; CSV</th>
+                <td data-label="iOS Path"><code>Examples/UrlAdsPlayground/</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Drop <code>Examples/UrlAdsPlayground/UrlAdsPlaygroundView.swift</code> and
+          <code>shopee_affiliate_sample.csv</code> into an iOS App target depending on <code>FrogoUrlAds</code>
+          to test QA presets (Tokopedia &amp; TikTok, Play Store, Social &amp; Creator, and Security Mix)
+          plus a live event console.
+        </p>
+      </section>
+
+      <!-- 13. Testing & Deployment -->
+      <section id="testing" tabindex="-1">
+        <h2>Testing &amp; GitHub Pages Deployment</h2>
+
+        <h3>Run XCTest Suite (macOS)</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>bash &mdash; xcodebuild test</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>xcodebuild test \
+  -scheme FrogoUrlAds \
+  -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' \
+  -enableCodeCoverage YES \
+  CODE_SIGNING_ALLOWED=NO</code></pre>
+        </div>
+
+        <p>The package includes <strong>22 XCTest cases</strong> across 4 test files:</p>
+        <ul>
+          <li><code>UrlSanitizerTests.swift</code> &mdash; 7 tests (scheme enforcement, XSS/obfuscation, dot-boundary, nested stripping, download block &amp; log redaction)</li>
+          <li><code>AffiliateCsvParserTests.swift</code> &mdash; 4 tests (BOM/quoted commas/NBSP, all 12 platforms, <code>vt.tokopedia</code> affiliate promotion, <code>\big\b</code> boundary)</li>
+          <li><code>EngineAndLifecycleTests.swift</code> &mdash; 7 tests (config clamping, rotation, fallback &amp; offline error, monotonic frequency cap, countdown pause/resume, session orphan sweep, non-repeating variant randomizer)</li>
+          <li><code>OpenGraphTikTokSharedTextTests.swift</code> &mdash; 4 tests (Play Store OG &amp; screenshots, prohibited fetch list, TikTok Embed Player rules, <code>fromSharedText</code>)</li>
+        </ul>
+
+        <h3>GitHub Pages Deployment</h3>
+        <p>
+          This documentation site lives in <code>docs/</code> and deploys automatically via
+          <code>.github/workflows/pages.yml</code> on pushes to <code>master</code> or <code>main</code>.
+          To enable it on GitHub:
+        </p>
+        <ol>
+          <li>Open your repository <strong>Settings &rarr; Pages</strong>.</li>
+          <li>Under <strong>Build and deployment &rarr; Source</strong>, select <strong>GitHub Actions</strong> (recommended, uploads only the clean static docs files) or <strong>Deploy from a branch &rarr; <code>/docs</code></strong>.</li>
+          <li>Visit <code>https://amirisback.github.io/frogo-url-ads-ios/</code> after the workflow finishes.</li>
+        </ol>
+
+        <footer class="site-footer">
+          <span>Frogo URL Ads iOS &mdash; Apache License 2.0</span>
+          <span>
+            <a href="https://github.com/amirisback/frogo-url-ads-ios/blob/master/README.md" target="_blank" rel="noopener noreferrer">README</a>
+            &bull;
+            <a href="https://github.com/amirisback/frogo-url-ads-ios/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+            &bull;
+            <a href="https://github.com/amirisback/frogo-url-ads-android" target="_blank" rel="noopener noreferrer">Android SDK</a>
+          </span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
