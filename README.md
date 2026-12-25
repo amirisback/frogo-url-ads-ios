@@ -317,7 +317,7 @@ Use `AffiliatePlatform.allDomains` to allowlist every built-in marketplace, app 
 Complete interactive documentation (with dark/light mode, search, copyable snippets, platform catalog, error reference, and live URL/config tester) lives in [`docs/`](docs/):
 
 - **Published site:** [https://amirisback.github.io/frogo-url-ads-ios/](https://amirisback.github.io/frogo-url-ads-ios/)
-- **Deployment:** [`.github/workflows/pages.yml`](.github/workflows/pages.yml) deploys only the static docs files (`index.html`, `styles.css`, `app.js`, `.nojekyll`) on push to `master` / `main`. In GitHub repository **Settings -> Pages**, choose **GitHub Actions** (or **Deploy from a branch -> `/docs`**).
+- **Deployment:** [`.github/workflows/pages.yml`](.github/workflows/pages.yml) deploys only the static docs files (`index.html`, `styles.css`, `docs.js`, `assets/`, `.nojekyll`) on push to `master` / `main`. In GitHub repository **Settings -> Pages**, choose **GitHub Actions** (or **Deploy from a branch -> `/docs`**).
 
 ---
 
